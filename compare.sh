@@ -9,6 +9,8 @@ variant='fischerandom'
 book='./books/dfrc-sp.fen'
 loglevel='warn'
 enginelog='false'
+elo0='0'
+elo1='4'
 for arg in "$@"; do
     case "$arg" in
     hash=*)
@@ -32,6 +34,12 @@ for arg in "$@"; do
     enginelog=*)
         enginelog="${arg#enginelog=}"
         ;;
+    elo0=*)
+        elo0="${arg#elo0=}"
+        ;;
+    elo1=*)
+        elo1="${arg#elo1=}"
+        ;;
     esac
 done
 
@@ -46,6 +54,6 @@ fastchess \
     -openings file="${book}" format=epd order=random \
     -rounds 1000000 -repeat \
     -concurrency 6 \
-    -sprt elo0=0 elo1=4 alpha=0.05 beta=0.05 \
+    -sprt elo0="${elo0}" elo1="${elo1}" alpha=0.05 beta=0.05 \
     -log file=compare.log level="${loglevel}" engine="${enginelog}" \
     -pgnout file="pgn/$(date '+%Y%m%d-%H%M%S').pgn"

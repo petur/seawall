@@ -3753,7 +3753,7 @@ int Search::qsearch(int ply, int depth, int alpha, int beta)
         if (!checkers && !(type(mv) & PROMOTION) && pat + material[type(position.squares[to(mv)])].mid < alpha - 107)
             continue;
 
-        if (!checkers && !(type(mv) & PROMOTION) && mv != best && see_under(mv, -50))
+        if (!checkers && mv != best && see_under(mv, -50))
             continue;
 
         ++nodes;
@@ -3884,9 +3884,9 @@ std::pair<int, Move> Search::search(bool pv, int ply, int depth, int alpha, int 
         if (!checkers && !checks && move_count && depth <= 1 && (type(mv) & CAPTURE) && !(type(mv) & PROMOTION) &&
                 eval + material[type(position.squares[to(mv)])].mid < alpha - 62)
             continue;
-        if (!checkers && move_count && depth <= 2 && !(type(mv) & (CAPTURE | PROMOTION)) && see_under(mv, -137))
+        if (!checkers && move_count && depth <= 2 && !(type(mv) & CAPTURE) && see_under(mv, -137))
             continue;
-        if (!checkers && move_count && depth <= 2 && (type(mv) & CAPTURE) && !(type(mv) & PROMOTION) &&
+        if (!checkers && move_count && depth <= 2 && (type(mv) & CAPTURE) &&
                 eval < beta + 51 && see_under(mv, -100 * (depth - 1) - 137))
             continue;
         if (!checkers && !checks && move_count && depth <= 1 && !(type(mv) & (CAPTURE | PROMOTION)) && eval < alpha - 50 &&

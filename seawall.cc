@@ -3830,7 +3830,7 @@ std::pair<int, Move> Search::search(bool pv, int ply, int depth, int alpha, int 
     if ((hv > eval && (he.flags & LOWER)) || (hv < eval && (he.flags & UPPER)))
         eval = hv;
 
-    if (!checkers && depth <= 4 && eval > beta + 187 * (depth - 1) + 44 &&
+    if (!checkers && depth <= 5 && eval > beta + 187 * (depth - 1) + 44 &&
             (position.color_bb[position.next] & ~(position.type_bb[KING] | position.type_bb[PAWN])))
         return {beta, NULL_MOVE};
 
